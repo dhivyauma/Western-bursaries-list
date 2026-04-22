@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Western Bursaries & Scholarships</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface2: #eef0f4;
+    --border: #dde0e8;
+    --text: #1a1c24;
+    --muted: #6b7080;
+    --accent: #2563eb;
+
+    --c-military:    #c0392b;
+    --c-intl:        #2980b9;
+    --c-health:      #27ae60;
+    --c-banking:     #1565c0;
+    --c-corporate:   #7b1fa2;
+    --c-research:    #e65100;
+    --c-community:   #b8860b;
+    --c-diversity:   #c2185b;
+    --c-digital:     #00838f;
+    --c-western:     #2e7d32;
+    --c-media:       #e67e22;
+    --c-writing:     #6a1b9a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    padding-bottom: 4rem;
+  }
+
+  /* ── HEADER ── */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem 2rem;
+    background: linear-gradient(180deg, #f4f5f7 0%, rgba(244,245,247,0.92) 100%);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #0f1117;
+  }
+  h1 span { color: var(--accent); }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ── SEARCH ── */
+  .search-bar {
+    position: relative;
+    max-width: 420px;
+  }
+  .search-bar input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.6rem 1rem 0.6rem 2.6rem;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-bar input:focus { border-color: var(--accent); }
+  .search-bar svg {
+    position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%);
+    pointer-events: none; opacity: 0.4;
+  }
+
+  /* ── FILTER TABS ── */
+  .filters {
+    max-width: 1400px;
+    margin: 1.5rem auto 0;
+    padding: 0 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .filter-btn .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--surface2);
+    color: var(--text);
+    border-color: #444;
+  }
+  .filter-btn.active { font-weight: 500; }
+
+  /* ── COUNT ── */
+  .count-bar {
+    max-width: 1400px;
+    margin: 1rem auto 0;
+    padding: 0 2rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN GRID ── */
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 0 0.25rem;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #0f1117;
+  }
+  .section-header .line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-header .count-badge {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 0.15rem 0.5rem;
+    border-radius: 20px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.35s ease both;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--cat-color, var(--accent));
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: #3a3d4a;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  }
+  .card.hidden { display: none; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .card-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #0f1117;
+    line-height: 1.35;
+    flex: 1;
+  }
+  .card-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    color: var(--cat-color, var(--accent));
+    font-weight: 600;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .cat-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cat-color, var(--accent));
+    opacity: 0.85;
+    font-weight: 500;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .card-meta .row {
+    display: flex;
+    gap: 0.4rem;
+    align-items: flex-start;
+    line-height: 1.4;
+  }
+  .card-meta .label {
+    color: var(--text);
+    opacity: 0.55;
+    flex-shrink: 0;
+    min-width: 70px;
+    font-weight: 500;
+  }
+  .card-meta .value { color: var(--muted); }
+  .deadline-val { color: #e89060 !important; }
+
+  .card-link {
+    font-size: 0.75rem;
+    color: var(--accent);
+    opacity: 0.7;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.1rem;
+    transition: opacity 0.15s;
+  }
+  .card-link:hover { opacity: 1; }
+
+  .no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 1.25rem 1rem 1rem; }
+    main, .filters, .count-bar { padding-left: 1rem; padding-right: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <p class="subtitle">Western University · Financial Aid Directory</p>
+      <h1>Bursaries &amp; <span>Scholarships</span></h1>
+    </div>
+    <div class="search-bar">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Search by name, amount, eligibility…">
+    </div>
+  </div>
+</header>
+
+<div class="filters" id="filters">
+  <button class="filter-btn active" data-cat="all">
+    <span class="dot" style="background:#888"></span> All
+  </button>
+  <button class="filter-btn" data-cat="military">
+    <span class="dot" style="background:var(--c-military)"></span> Military &amp; Veterans
+  </button>
+  <button class="filter-btn" data-cat="intl">
+    <span class="dot" style="background:var(--c-intl)"></span> International
+  </button>
+  <button class="filter-btn" data-cat="health">
+    <span class="dot" style="background:var(--c-health)"></span> Health &amp; Disability
+  </button>
+  <button class="filter-btn" data-cat="banking">
+    <span class="dot" style="background:var(--c-banking)"></span> Banking &amp; Finance
+  </button>
+  <button class="filter-btn" data-cat="corporate">
+    <span class="dot" style="background:var(--c-corporate)"></span> Corporate / Employee
+  </button>
+  <button class="filter-btn" data-cat="research">
+    <span class="dot" style="background:var(--c-research)"></span> Research &amp; Academia
+  </button>
+  <button class="filter-btn" data-cat="community">
+    <span class="dot" style="background:var(--c-community)"></span> Community &amp; Social
+  </button>
+  <button class="filter-btn" data-cat="diversity">
+    <span class="dot" style="background:var(--c-diversity)"></span> Diversity &amp; Equity
+  </button>
+  <button class="filter-btn" data-cat="digital">
+    <span class="dot" style="background:var(--c-digital)"></span> Digital &amp; Tech
+  </button>
+  <button class="filter-btn" data-cat="western">
+    <span class="dot" style="background:var(--c-western)"></span> Western-Specific
+  </button>
+  <button class="filter-btn" data-cat="media">
+    <span class="dot" style="background:var(--c-media)"></span> Media &amp; Journalism
+  </button>
+  <button class="filter-btn" data-cat="writing">
+    <span class="dot" style="background:var(--c-writing)"></span> Writing &amp; Essays
+  </button>
+</div>
+
+<div class="count-bar"><span id="countText">Loading…</span></div>
+
+<main id="grid">
+
+<!-- ════════════════════ MILITARY & VETERANS ════════════════════ -->
+<div class="section-header" data-section="military">
+  <h2>🎖️ Military &amp; Veterans</h2>
+  <div class="line"></div>
+  <span class="count-badge" id="sec-military"></span>
+</div>
+
+<div class="card" data-cat="military" style="--cat-color:var(--c-military)">
+  <div class="cat-tag">⬤ Military &amp; Veterans</div>
+  <div class="card-top">
+    <div class="card-name">Khaki University + YMCA Bursary</div>
+    <div class="card-amount">$700</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Oct. 31, 2024</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Veteran of CDN Armed Forces (WWII/Korean War), their dependents, or any student with proven financial need.</span></div>
+    <div class="row"><span class="label">Contact</span><span class="value">Bursary@uwo.ca</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="military" style="--cat-color:var(--c-military)">
+  <div class="cat-tag">⬤ Military &amp; Veterans</div>
+  <div class="card-top">
+    <div class="card-name">The Royal Canadian Legion Bursary Program</div>
+    <div class="card-amount">$1,250</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Last Friday of March</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Ex-service personnel or serving members of Canadian Forces, or their spouse, child, or grandchild; also Ladies' Auxiliary members or children.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">Application form, OSAP summary, proof of service &amp; relationship.</span></div>
+  </div>
+  <a class="card-link" href="https://on.legion.ca/remembrance/youth-programs/bursaries" target="_blank">🔗 on.legion.ca</a>
+</div>
+
+<div class="card" data-cat="military" style="--cat-color:var(--c-military)">
+  <div class="cat-tag">⬤ Military &amp; Veterans</div>
+  <div class="card-top">
+    <div class="card-name">Louise Joanne Twerdy Leadership Bursary (MADD)</div>
+    <div class="card-amount">$10,000 / $5,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">May 31</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Survivor of impaired driving crash, or parent/sibling killed/severely injured in one. Any full-time post-secondary program.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">Application, crash documentation, injury evidence, proof of relation, Statement of Impact (max 2 pages), transcripts.</span></div>
+    <div class="row"><span class="label">Contact</span><span class="value">ssullivan@madd.ca</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ INTERNATIONAL ════════════════════ -->
+<div class="section-header" data-section="intl">
+  <h2>✈️ International &amp; Study Abroad</h2>
+  <div class="line"></div>
+  <span class="count-badge" id="sec-intl"></span>
+</div>
+
+<div class="card" data-cat="intl" style="--cat-color:var(--c-intl)">
+  <div class="cat-tag">⬤ International</div>
+  <div class="card-top">
+    <div class="card-name">Jordan International Experience Award</div>
+    <div class="card-amount">$5,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Nov. 15, 2024</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Grad or undergrad (year 3 or 4), doing university-approved study in Jordan, full-time.</span></div>
+    <div class="row"><span class="label">Note</span><span class="value">Check Global Opportunities website, Western Int'l.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="intl" style="--cat-color:var(--c-intl)">
+  <div class="cat-tag">⬤ International</div>
+  <div class="card-top">
+    <div class="card-name">Canadian Friends of Hebrew University of Jerusalem</div>
+    <div class="card-amount">Varies</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Eligibility</span><span class="value">Grad or undergrad; study abroad at the Hebrew University of Jerusalem.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="intl" style="--cat-color:var(--c-intl)">
+  <div class="cat-tag">⬤ International</div>
+  <div class="card-top">
+    <div class="card-name">Emerging Leaders in the Americas Program (ELAP)</div>
+    <div class="card-amount">Varies</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">March</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Full-time student from an eligible country (Mexico, South/Central America, Caribbean) paying tuition at home institution while studying in Canada.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="intl" style="--cat-color:var(--c-intl)">
+  <div class="cat-tag">⬤ International</div>
+  <div class="card-top">
+    <div class="card-name">MPOWER Global Citizen Scholarship</div>
+    <div class="card-amount">$10,000 Grand Prize</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">July 31/24</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">FT degree at CDN/US school MPOWER supports (Western included); valid CDN study permit or PR. CDN citizens not eligible if studying in Canada.</span></div>
+    <div class="row"><span class="label">Essay</span><span class="value">How your international education will empower positive local/global impact.</span></div>
+    <div class="row"><span class="label">Runners-up</span><span class="value">2 × $2,000</span></div>
+  </div>
+  <a class="card-link" href="https://mpowerfinancing.com/scholarships/global-citizen" target="_blank">🔗 mpowerfinancing.com</a>
+</div>
+
+<div class="card" data-cat="intl" style="--cat-color:var(--c-intl)">
+  <div class="cat-tag">⬤ International</div>
+  <div class="card-top">
+    <div class="card-name">MPOWER Chinese Scholarship</div>
+    <div class="card-amount">$5,000 Grand Prize</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Dec. 31/24</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Grad students with Chinese citizenship in a FT degree at a CDN MPOWER-supported school.</span></div>
+    <div class="row"><span class="label">Essay</span><span class="value">How studies inspired innovative ideas or entrepreneurial ventures; potential global/home-country impact.</span></div>
+    <div class="row"><span class="label">Runners-up</span><span class="value">$1,500 runner-up; $500 × 2 honorable mention</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="intl" style="--cat-color:var(--c-intl)">
+  <div class="cat-tag">⬤ International</div>
+  <div class="card-top">
+    <div class="card-name">Udaan India Scholarship</div>
+    <div class="card-amount">$10,000 Grand Prize</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">July 15/24</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Grad students with Indian citizenship in a FT degree at a CDN MPOWER-supported school.</span></div>
+    <div class="row"><span class="label">Essay</span><span class="value">How your degree will make a positive impact in your field, industry, or community.</span></div>
+    <div class="row"><span class="label">Runners-up</span><span class="value">$1,000 × 10</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="intl" style="--cat-color:var(--c-intl)">
+  <div class="cat-tag">⬤ International</div>
+  <div class="card-top">
+    <div class="card-name">International Peace Scholarship Fund</div>
+    <div class="card-amount">Max $12,500</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Window</span><span class="value deadline-val">Sep. 15 – Dec. 15</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Women from outside Canada/US seeking advanced degree in US or Canada; must have full year of coursework remaining; must return home after to foster global peace.</span></div>
+  </div>
+  <a class="card-link" href="https://www.peointernational.org/educational-support/international-peace-scholarship-fund/eligibility-and-application-process/" target="_blank">🔗 peointernational.org</a>
+</div>
+
+<div class="card" data-cat="intl" style="--cat-color:var(--c-intl)">
+  <div class="cat-tag">⬤ International</div>
+  <div class="card-top">
+    <div class="card-name">Pradeep Khare Memorial Scholarship (IC-IMPACTS)</div>
+    <div class="card-amount">Varies</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Jul. 30 – Sep. 30</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">International grad student from India entering/continuing a graduate program at a Canadian university.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">CV, application, virtual interview (shortlist), 2 references (1 academic).</span></div>
+    <div class="row"><span class="label">Contact</span><span class="value">pradeepscholarship@gmail.com</span></div>
+  </div>
+  <a class="card-link" href="https://ic-impacts.com/call-for-proposal/2024-pkms/" target="_blank">🔗 ic-impacts.com</a>
+</div>
+
+<!-- ════════════════════ HEALTH & DISABILITY ════════════════════ -->
+<div class="section-header" data-section="health">
+  <h2>🏥 Health &amp; Disability</h2>
+  <div class="line"></div>
+  <span class="count-badge" id="sec-health"></span>
+</div>
+
+<div class="card" data-cat="health" style="--cat-color:var(--c-health)">
+  <div class="cat-tag">⬤ Health &amp; Disability</div>
+  <div class="card-top">
+    <div class="card-name">Western MA Scholarships for Students Living with Disabilities</div>
+    <div class="card-amount">$10,000 × 2</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Mar. 1, 2025</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Canadian Citizen or Permanent Resident.</span></div>
+    <div class="row"><span class="label">Note</span><span class="value">Renewable for 2 years.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="health" style="--cat-color:var(--c-health)">
+  <div class="cat-tag">⬤ Health &amp; Disability</div>
+  <div class="card-top">
+    <div class="card-name">AEBC / Allyant Scholarship Program</div>
+    <div class="card-amount">$1,000 × 4–6</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">May 30, 2025 @ 1 PM EST</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Blind, deafblind, or partially sighted; Canadian citizen or PR.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">Application + essay up to 2,000 words.</span></div>
+  </div>
+  <a class="card-link" href="https://www.blindcanadians.ca/programs-scholarships" target="_blank">🔗 blindcanadians.ca</a>
+</div>
+
+<div class="card" data-cat="health" style="--cat-color:var(--c-health)">
+  <div class="cat-tag">⬤ Health &amp; Disability</div>
+  <div class="card-top">
+    <div class="card-name">Autism Ontario Scholarships (3 awards)</div>
+    <div class="card-amount">$500 each</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">April 30, 2025</span></div>
+    <div class="row"><span class="label">Awards</span><span class="value">Eleanor Ritchie (on autism spectrum); Jeanette Holden (sibling of person on spectrum); McDonald Family (parent on spectrum).</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Must live in Ontario; accepted to 1st year of post-secondary.</span></div>
+  </div>
+  <a class="card-link" href="https://www.autismontario.com/programs-services/adults/awards-and-funding/scholarships" target="_blank">🔗 autismontario.com</a>
+</div>
+
+<div class="card" data-cat="health" style="--cat-color:var(--c-health)">
+  <div class="cat-tag">⬤ Health &amp; Disability</div>
+  <div class="card-top">
+    <div class="card-name">Canadian Hearing Services National Scholarship</div>
+    <div class="card-amount">$3,000 FT / $1,000 PT</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Apr. 25, 2025</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">CDN citizen or PR, 17+, documented hearing loss ≥50 dB in each ear; any field, any level.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">Audiogram, proof of registration, 2 references, essay or video, CRA NOA, accommodation letter.</span></div>
+  </div>
+  <a class="card-link" href="https://www.chs.ca/scholarship-program" target="_blank">🔗 chs.ca</a>
+</div>
+
+<div class="card" data-cat="health" style="--cat-color:var(--c-health)">
+  <div class="cat-tag">⬤ Health &amp; Disability</div>
+  <div class="card-top">
+    <div class="card-name">Clinton Shard Memorial Scholarship</div>
+    <div class="card-amount">$5,000 × 15</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Jun. 9, 2025</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">CDN citizen or PR; diagnosed with Crohn's or Colitis; enrolled/accepted at a Canadian university; demonstrated need/merit.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="health" style="--cat-color:var(--c-health)">
+  <div class="cat-tag">⬤ Health &amp; Disability</div>
+  <div class="card-top">
+    <div class="card-name">James Kreppner Memorial Scholarship &amp; Bursary</div>
+    <div class="card-amount">$5,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">April 30</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Individuals with inherited bleeding disorders or those who contracted Hep C/HIV through blood transfusion; spouses and children may also apply.</span></div>
+  </div>
+  <a class="card-link" href="https://www.hemophilia.ca/james-kreppner-memorial-scholarship-and-bursary-program/" target="_blank">🔗 hemophilia.ca</a>
+</div>
+
+<div class="card" data-cat="health" style="--cat-color:var(--c-health)">
+  <div class="cat-tag">⬤ Health &amp; Disability</div>
+  <div class="card-top">
+    <div class="card-name">Pink Pearl Scholarship</div>
+    <div class="card-amount">$1,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">March 1</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Women aged 18–40 diagnosed with cancer; minimum 65% average.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">Extracurriculars, transcript, enrollment confirmation, 2 recommendation letters.</span></div>
+  </div>
+  <a class="card-link" href="https://pinkpearlcanada.org/pp-scholarship/" target="_blank">🔗 pinkpearlcanada.org</a>
+</div>
+
+<div class="card" data-cat="health" style="--cat-color:var(--c-health)">
+  <div class="cat-tag">⬤ Health &amp; Disability</div>
+  <div class="card-top">
+    <div class="card-name">Manulife Life Lessons Scholarship</div>
+    <div class="card-amount">$10,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Feb. 1 – Mar. 31</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Ages 17–24, PR; experienced death of a parent with little or no health insurance; enrolled/accepted to post-secondary; not related to Manulife employee.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">Essay or video.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="health" style="--cat-color:var(--c-health)">
+  <div class="cat-tag">⬤ Health &amp; Disability</div>
+  <div class="card-top">
+    <div class="card-name">Take a Pain Check Scholarship Program</div>
+    <div class="card-amount">Varies</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Status</span><span class="value deadline-val">Opens fall 2025</span></div>
+  </div>
+  <a class="card-link" href="https://www.takeapaincheck.com/scholarship" target="_blank">🔗 takeapaincheck.com</a>
+</div>
+
+<!-- ════════════════════ BANKING & FINANCE ════════════════════ -->
+<div class="section-header" data-section="banking">
+  <h2>🏦 Banking &amp; Finance</h2>
+  <div class="line"></div>
+  <span class="count-badge" id="sec-banking"></span>
+</div>
+
+<div class="card" data-cat="banking" style="--cat-color:var(--c-banking)">
+  <div class="cat-tag">⬤ Banking &amp; Finance</div>
+  <div class="card-top">
+    <div class="card-name">RBC Future Launch Scholarship</div>
+    <div class="card-amount">$1,500</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Open year-round</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Ages 15–29, CDN or PR; not an RBC employee or dependent of one.</span></div>
+    <div class="row"><span class="label">Usage</span><span class="value">Short-term courses, workshops, certificates, equipment, or books.</span></div>
+  </div>
+  <a class="card-link" href="https://portal.scholarshippartners.ca/welcome/FLscholarship_en" target="_blank">🔗 scholarshippartners.ca</a>
+</div>
+
+<div class="card" data-cat="banking" style="--cat-color:var(--c-banking)">
+  <div class="cat-tag">⬤ Banking &amp; Finance</div>
+  <div class="card-top">
+    <div class="card-name">RBC Foundation Green Skills Scholarship (25+)</div>
+    <div class="card-amount">Varies</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Eligibility</span><span class="value">Returning to school (25+), PT/FT MA graduated in last 2 years, CDN or PR, not retired.</span></div>
+    <div class="row"><span class="label">Focus</span><span class="value">Innovative solutions to pressing environmental changes.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="banking" style="--cat-color:var(--c-banking)">
+  <div class="cat-tag">⬤ Banking &amp; Finance</div>
+  <div class="card-top">
+    <div class="card-name">Scotiabank Scholarship Contest</div>
+    <div class="card-amount">$30,000 × 2</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Aug. 1, 2024 – Jan. 31, 2025</span></div>
+    <div class="row"><span class="label">Note</span><span class="value">1 domestic award, 1 international award.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="banking" style="--cat-color:var(--c-banking)">
+  <div class="cat-tag">⬤ Banking &amp; Finance</div>
+  <div class="card-top">
+    <div class="card-name">CIBC – Student Life Network (5 scholarships)</div>
+    <div class="card-amount">$2,000 each</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Awards</span><span class="value">My Canadian Adventure (Int'l students); Self-Care Superstar (wellness); Coast 2 Coast (travel); #fyp (TikTok); The Eras Scholarship (iconic era).</span></div>
+  </div>
+  <a class="card-link" href="https://www.cibc.com/en/student/scholarships-and-contests/student-life-network.html" target="_blank">🔗 cibc.com</a>
+</div>
+
+<div class="card" data-cat="banking" style="--cat-color:var(--c-banking)">
+  <div class="cat-tag">⬤ Banking &amp; Finance</div>
+  <div class="card-top">
+    <div class="card-name">Desjardins Scholarships</div>
+    <div class="card-amount">$1,500–$5,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">March 1–31</span></div>
+    <div class="row"><span class="label">Amounts</span><span class="value">MA: $3,000 · PhD: $5,000 · College: $1,500 · Undergrad: $2,000</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Must have a Desjardins account; member under 30; CDN citizen residing in Canada.</span></div>
+  </div>
+  <a class="card-link" href="https://www.boursesdesjardins.com/en/programmeDeBourses/#fondation" target="_blank">🔗 boursesdesjardins.com</a>
+</div>
+
+<div class="card" data-cat="banking" style="--cat-color:var(--c-banking)">
+  <div class="cat-tag">⬤ Banking &amp; Finance</div>
+  <div class="card-top">
+    <div class="card-name">Wealthsimple – Canada's Simplest Scholarship</div>
+    <div class="card-amount">$5,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">July 4, 2024</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Canadian (excluding Quebec), at least 17; must be a Wealthsimple Managed Investing user.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="banking" style="--cat-color:var(--c-banking)">
+  <div class="cat-tag">⬤ Banking &amp; Finance</div>
+  <div class="card-top">
+    <div class="card-name">Ted Rogers Entrance Scholarship</div>
+    <div class="card-amount">$2,000 (one-time)</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">September</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">CDN citizen; 1st year of 1st degree; min. 70% in last 3 terms.</span></div>
+  </div>
+  <a class="card-link" href="https://about.rogers.com/our-impact/ted-rogers-scholarships/" target="_blank">🔗 about.rogers.com</a>
+</div>
+
+<div class="card" data-cat="banking" style="--cat-color:var(--c-banking)">
+  <div class="cat-tag">⬤ Banking &amp; Finance</div>
+  <div class="card-top">
+    <div class="card-name">Bank of Canada Graduate Student Paper Award</div>
+    <div class="card-amount">$2,500 (winner)</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Eligibility</span><span class="value">Permanent CDN resident PhD students worldwide, or grad students at a Canadian university.</span></div>
+    <div class="row"><span class="label">Focus</span><span class="value">Theoretical and empirical papers in all fields of economics and finance.</span></div>
+    <div class="row"><span class="label">Runner-up</span><span class="value">$1,000</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="banking" style="--cat-color:var(--c-banking)">
+  <div class="cat-tag">⬤ Banking &amp; Finance</div>
+  <div class="card-top">
+    <div class="card-name">Money Genius Scholarship</div>
+    <div class="card-amount">$2,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Oct. 3, 2025 @ 11:59 PM AT</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">FT undergrad or grad at Canadian college/university (min. 2nd year), CDN citizen or PR, GPA 3.5+.</span></div>
+    <div class="row"><span class="label">Essay</span><span class="value">500+ words about your relationship with money; application + transcript required.</span></div>
+  </div>
+  <a class="card-link" href="https://moneygenius.ca/scholarship-canada" target="_blank">🔗 moneygenius.ca</a>
+</div>
+
+<!-- ════════════════════ CORPORATE / EMPLOYEE ════════════════════ -->
+<div class="section-header" data-section="corporate">
+  <h2>🏢 Corporate &amp; Employee-Based</h2>
+  <div class="line"></div>
+  <span class="count-badge" id="sec-corporate"></span>
+</div>
+
+<div class="card" data-cat="corporate" style="--cat-color:var(--c-corporate)">
+  <div class="cat-tag">⬤ Corporate / Employee</div>
+  <div class="card-top">
+    <div class="card-name">Sobeys Scholarship Program</div>
+    <div class="card-amount">$1,500 × 70</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">May 15 – Jun. 15</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Full-time student; minimum 6 months employment at Sobeys.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="corporate" style="--cat-color:var(--c-corporate)">
+  <div class="cat-tag">⬤ Corporate / Employee</div>
+  <div class="card-top">
+    <div class="card-name">CNPA National Scholarship Program (CN Rail)</div>
+    <div class="card-amount">$1,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Apr. 15 – Aug. 13</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Children of CN employees.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="corporate" style="--cat-color:var(--c-corporate)">
+  <div class="cat-tag">⬤ Corporate / Employee</div>
+  <div class="card-top">
+    <div class="card-name">Tim Horton's Scholarship</div>
+    <div class="card-amount">$1,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Eligibility</span><span class="value">Employee, child, or grandchild of an employee; record of community volunteer work.</span></div>
+    <div class="row"><span class="label">Note</span><span class="value">Part of TEAM TIM HORTONS Program; speak to restaurant owner/manager to apply.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="corporate" style="--cat-color:var(--c-corporate)">
+  <div class="cat-tag">⬤ Corporate / Employee</div>
+  <div class="card-top">
+    <div class="card-name">Telus Student Bursary</div>
+    <div class="card-amount">$3,000–$5,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Amounts</span><span class="value">College: $3,000 · University: $5,000</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Ages 17–29, in financial need, enrolled in 1st undergrad degree.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">Social impact initiative.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="corporate" style="--cat-color:var(--c-corporate)">
+  <div class="cat-tag">⬤ Corporate / Employee</div>
+  <div class="card-top">
+    <div class="card-name">Loblaws Scholarship</div>
+    <div class="card-amount">$1,500</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Eligibility</span><span class="value">Undergrad; min. 70% average; CDN citizen or PR.</span></div>
+    <div class="row"><span class="label">Criteria</span><span class="value">Academics, volunteerism, retail work experience, career goals, and essay quality.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="corporate" style="--cat-color:var(--c-corporate)">
+  <div class="cat-tag">⬤ Corporate / Employee</div>
+  <div class="card-top">
+    <div class="card-name">Canadian Federation of Independent Grocers</div>
+    <div class="card-amount">Up to $15,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Amounts</span><span class="value">National winner: $15,000; 4 regional winners: $3,250 each.</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">CDN citizen studying in Canada; 2-year minimum program; employee or family of CFIG employee.</span></div>
+  </div>
+  <a class="card-link" href="https://cfig.ca/national-scholarship/" target="_blank">🔗 cfig.ca</a>
+</div>
+
+<div class="card" data-cat="corporate" style="--cat-color:var(--c-corporate)">
+  <div class="cat-tag">⬤ Corporate / Employee</div>
+  <div class="card-top">
+    <div class="card-name">Samsung's Scholarship Program</div>
+    <div class="card-amount">$2,500 × 3</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Eligibility</span><span class="value">Children of Samsung employees.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="corporate" style="--cat-color:var(--c-corporate)">
+  <div class="cat-tag">⬤ Corporate / Employee</div>
+  <div class="card-top">
+    <div class="card-name">Toyota Motor North America Scholarship</div>
+    <div class="card-amount">Varies</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Eligibility</span><span class="value">Age 23 or younger; dependent children of Toyota Team Members.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="corporate" style="--cat-color:var(--c-corporate)">
+  <div class="cat-tag">⬤ Corporate / Employee</div>
+  <div class="card-top">
+    <div class="card-name">Magna Int'l: Don Walker Scholarship</div>
+    <div class="card-amount">Varies</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Eligibility</span><span class="value">Children of Magna International employees.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="corporate" style="--cat-color:var(--c-corporate)">
+  <div class="cat-tag">⬤ Corporate / Employee</div>
+  <div class="card-top">
+    <div class="card-name">Intact Insurance Scholarship</div>
+    <div class="card-amount">Varies</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Eligibility</span><span class="value">Children or grandchildren of Intact Insurance employees.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="corporate" style="--cat-color:var(--c-corporate)">
+  <div class="cat-tag">⬤ Corporate / Employee</div>
+  <div class="card-top">
+    <div class="card-name">Sun Life Global Investments: Live Bright Scholarship</div>
+    <div class="card-amount">Varies</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Eligibility</span><span class="value">CDN resident aged 16–25 or entering 1st year of post-secondary.</span></div>
+    <div class="row"><span class="label">Criteria</span><span class="value">Leadership, DE&amp;I understanding, academic performance, work experience, awards.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">1-page infographic + application form.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="corporate" style="--cat-color:var(--c-corporate)">
+  <div class="cat-tag">⬤ Corporate / Employee</div>
+  <div class="card-top">
+    <div class="card-name">Innovation Community Funding Application</div>
+    <div class="card-amount">$1,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">15th of each month</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Enrolled FT in post-secondary; CDN resident 18+. No essay required.</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ RESEARCH & ACADEMIA ════════════════════ -->
+<div class="section-header" data-section="research">
+  <h2>🔬 Research &amp; Academia</h2>
+  <div class="line"></div>
+  <span class="count-badge" id="sec-research"></span>
+</div>
+
+<div class="card" data-cat="research" style="--cat-color:var(--c-research)">
+  <div class="cat-tag">⬤ Research &amp; Academia</div>
+  <div class="card-top">
+    <div class="card-name">Global Affairs Canada &amp; SSHRC: International Policy Ideas Challenge</div>
+    <div class="card-amount">$4,000 × 5–10</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">July 15, 2024</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">MA, PhD, or Postdoc; CDN citizen or PR. Research topics affecting Canadian interests in international policy.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">750-word proposal, CV &amp; bio, enrolment verification, reference letter from supervisor. 3-person team applications permitted.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="research" style="--cat-color:var(--c-research)">
+  <div class="cat-tag">⬤ Research &amp; Academia</div>
+  <div class="card-top">
+    <div class="card-name">Leakey Foundation Research Grants</div>
+    <div class="card-amount">Up to $30,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadlines</span><span class="value deadline-val">Jan. 10 (Spring) · Jul. 15 (Fall)</span></div>
+    <div class="row"><span class="label">Amounts</span><span class="value">Up to $20,000 (PhD ABD) · Up to $30,000 (Postdoc)</span></div>
+    <div class="row"><span class="label">Focus</span><span class="value">Human origins research including morphology; covers field research expenses. Must be institutionally affiliated.</span></div>
+  </div>
+  <a class="card-link" href="https://leakeyfoundation.org/grant/research/#appinformation" target="_blank">🔗 leakeyfoundation.org</a>
+</div>
+
+<div class="card" data-cat="research" style="--cat-color:var(--c-research)">
+  <div class="cat-tag">⬤ Research &amp; Academia</div>
+  <div class="card-top">
+    <div class="card-name">Laura Bassi Scholarship</div>
+    <div class="card-amount">$500–$2,500</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadlines</span><span class="value deadline-val">Mar. 31 · Jul. 31 · Nov. 30 (3×/year)</span></div>
+    <div class="row"><span class="label">Amounts</span><span class="value">MA: $750 · PhD: $2,500 · Junior Academics: $500</span></div>
+    <div class="row"><span class="label">Purpose</span><span class="value">Editorial assistance for research on neglected topics.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">CV + 2 × 250-word statements (manuscript purpose; field benefit). Optional $10 USD fee.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="research" style="--cat-color:var(--c-research)">
+  <div class="cat-tag">⬤ Research &amp; Academia</div>
+  <div class="card-top">
+    <div class="card-name">IC-Impacts HQP Research Paper Awards</div>
+    <div class="card-amount">$1,000 × 4</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Eligibility</span><span class="value">Grad students, post-docs, or research associates who published in a peer-reviewed journal; must be 1st author on an IC-IMPACTS funded project.</span></div>
+    <div class="row"><span class="label">Themes</span><span class="value">Safe infrastructure, integrated water management, public health, food security.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">Article copy, proof of enrollment, 500-word cover letter.</span></div>
+    <div class="row"><span class="label">Contact</span><span class="value">info@ic-impacts.com</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="research" style="--cat-color:var(--c-research)">
+  <div class="cat-tag">⬤ Research &amp; Academia</div>
+  <div class="card-top">
+    <div class="card-name">Kappa Kappa Gamma Foundation of Canada</div>
+    <div class="card-amount">$10,000 × 2</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Opens Feb. 1 · Closes Apr. 15</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Female CDN citizen; currently in-progress PhD student.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">General application, publications &amp; awards, education history, community involvement, employment history, transcripts, 2 reference letters.</span></div>
+  </div>
+  <a class="card-link" href="https://www.kkgfoundationofcanada.org/apply" target="_blank">🔗 kkgfoundationofcanada.org</a>
+</div>
+
+<div class="card" data-cat="research" style="--cat-color:var(--c-research)">
+  <div class="cat-tag">⬤ Research &amp; Academia</div>
+  <div class="card-top">
+    <div class="card-name">Francine &amp; Gerison Lansdown Prizes</div>
+    <div class="card-amount">$500 × 2</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">December 31</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Registered FT at a Canadian university (one undergrad prize, one grad prize).</span></div>
+    <div class="row"><span class="label">Topic</span><span class="value">Children's rights &amp; mental health, girls' rights, health &amp; climate change.</span></div>
+    <div class="row"><span class="label">Format</span><span class="value">Max 10 double-spaced pages (~3,000 words); English or French.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="research" style="--cat-color:var(--c-research)">
+  <div class="cat-tag">⬤ Research &amp; Academia</div>
+  <div class="card-top">
+    <div class="card-name">Mensa Canada Scholarship Program</div>
+    <div class="card-amount">$1,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">January 31</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">CDN citizen; FT at accredited university.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">Essay max 250 words (English or French) describing career goals.</span></div>
+  </div>
+  <a class="card-link" href="https://www.mensacanada.ca/rules.html" target="_blank">🔗 mensacanada.ca</a>
+</div>
+
+<div class="card" data-cat="research" style="--cat-color:var(--c-research)">
+  <div class="cat-tag">⬤ Research &amp; Academia</div>
+  <div class="card-top">
+    <div class="card-name">Union of Health &amp; Environment Workers (UHEW)</div>
+    <div class="card-amount">Varies</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Eligibility</span><span class="value">Dependents of UHEW members in good standing.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">Transcript, proof of registration, proposed budget, education/career plans statement, 500-word essay on UHEW selected topic.</span></div>
+  </div>
+  <a class="card-link" href="https://uhew-stse.ca/honours-and-awards/uhew-scholarships/" target="_blank">🔗 uhew-stse.ca</a>
+</div>
+
+<!-- ════════════════════ COMMUNITY & SOCIAL ════════════════════ -->
+<div class="section-header" data-section="community">
+  <h2>🌍 Community &amp; Social Impact</h2>
+  <div class="line"></div>
+  <span class="count-badge" id="sec-community"></span>
+</div>
+
+<div class="card" data-cat="community" style="--cat-color:var(--c-community)">
+  <div class="cat-tag">⬤ Community &amp; Social</div>
+  <div class="card-top">
+    <div class="card-name">Opterus Valerie Ann Arts Award</div>
+    <div class="card-amount">$10,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Jun. 15, 2025 (Opens Apr. 14)</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Woman aged 18–26; any citizenship, any level, any field of study.</span></div>
+    <div class="row"><span class="label">Essays</span><span class="value">What have you achieved that you're proud of and why? + Tell us about yourself.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="community" style="--cat-color:var(--c-community)">
+  <div class="cat-tag">⬤ Community &amp; Social</div>
+  <div class="card-top">
+    <div class="card-name">Villa Charities Graduate Student Scholarship</div>
+    <div class="card-amount">$2,000 × 4</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Jun. 30, 2024</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">CDN citizen or PR; GPA 3.5+; any grad level; special interest in Italian heritage; demonstrated leadership through volunteerism.</span></div>
+    <div class="row"><span class="label">Essay</span><span class="value">500 words on furthering Villa Charities' mission to honor Italian culture and heritage.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="community" style="--cat-color:var(--c-community)">
+  <div class="cat-tag">⬤ Community &amp; Social</div>
+  <div class="card-top">
+    <div class="card-name">1902 Software: Fighting Bullying with Technology</div>
+    <div class="card-amount">$1,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">July 15/24</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">Essay on bullying; volunteering to prevent bullying.</span></div>
+  </div>
+  <a class="card-link" href="https://1902software.com/scholarship-fighting-bullying-with-technology" target="_blank">🔗 1902software.com</a>
+</div>
+
+<div class="card" data-cat="community" style="--cat-color:var(--c-community)">
+  <div class="cat-tag">⬤ Community &amp; Social</div>
+  <div class="card-top">
+    <div class="card-name">Provincial Smart Home Services Scholarship</div>
+    <div class="card-amount">$5,000–$25,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">July 31/24</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">18+, Canadian resident; enrolled in accredited college or university.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">Describe an example of your dedication toward environmental sustainability.</span></div>
+  </div>
+  <a class="card-link" href="https://provincialsmarthome.com/provincial-smart-home-services-scholarship-program" target="_blank">🔗 provincialsmarthome.com</a>
+</div>
+
+<div class="card" data-cat="community" style="--cat-color:var(--c-community)">
+  <div class="cat-tag">⬤ Community &amp; Social</div>
+  <div class="card-top">
+    <div class="card-name">Susan Moffat Memorial Scholarship</div>
+    <div class="card-amount">Varies</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Jun. 15 @ 4:00 PM</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">CDN citizen or PR.</span></div>
+    <div class="row"><span class="label">Essay</span><span class="value">500–1,000 words on having faced and overcome a physical or mental challenge.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="community" style="--cat-color:var(--c-community)">
+  <div class="cat-tag">⬤ Community &amp; Social</div>
+  <div class="card-top">
+    <div class="card-name">Always Dreaming National Scholarship</div>
+    <div class="card-amount">$2,500 × 50</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Note</span><span class="value">50 awards available nationally.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="community" style="--cat-color:var(--c-community)">
+  <div class="cat-tag">⬤ Community &amp; Social</div>
+  <div class="card-top">
+    <div class="card-name">Greyson Jones Memorial Scholarship</div>
+    <div class="card-amount">$1,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Status</span><span class="value deadline-val">Opens in summer</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Transgender, agender, non-binary, or gender non-conforming; enrolled FT at a Canadian college or university.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">Enrollment confirmation, magnum opus, cover letter, 2 character references.</span></div>
+  </div>
+  <a class="card-link" href="https://fairygodparentslondon.com/fairy-godparents-london-area-2" target="_blank">🔗 fairygodparentslondon.com</a>
+</div>
+
+<div class="card" data-cat="community" style="--cat-color:var(--c-community)">
+  <div class="cat-tag">⬤ Community &amp; Social</div>
+  <div class="card-top">
+    <div class="card-name">Savvy New Canadians Student Award</div>
+    <div class="card-amount">$1,000 × 2</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Jan. 1–Sep. 22, 2025</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">All students at a Canadian university or college including international students; grad or undergrad; at age of majority.</span></div>
+    <div class="row"><span class="label">Essay</span><span class="value">500-word essay on the importance of financial literacy and steps to secure your financial future.</span></div>
+  </div>
+  <a class="card-link" href="https://www.savvynewcanadians.com/scholarship/" target="_blank">🔗 savvynewcanadians.com</a>
+</div>
+
+<div class="card" data-cat="community" style="--cat-color:var(--c-community)">
+  <div class="cat-tag">⬤ Community &amp; Social</div>
+  <div class="card-top">
+    <div class="card-name">Remax Quest for Excellence</div>
+    <div class="card-amount">$1,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Eligibility</span><span class="value">Grade 12; recognized for volunteer work.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="community" style="--cat-color:var(--c-community)">
+  <div class="cat-tag">⬤ Community &amp; Social</div>
+  <div class="card-top">
+    <div class="card-name">Roots &amp; BlackNorth: Athletes on Track</div>
+    <div class="card-amount">$5,000 × 4–8</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Eligibility</span><span class="value">Black student-athletes enrolled in a Canadian university; active USports varsity team member; financial need considered.</span></div>
+    <div class="row"><span class="label">Contact</span><span class="value">programs@blacknorth.ca</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ DIVERSITY & EQUITY ════════════════════ -->
+<div class="section-header" data-section="diversity">
+  <h2>🌈 Diversity &amp; Equity</h2>
+  <div class="line"></div>
+  <span class="count-badge" id="sec-diversity"></span>
+</div>
+
+<div class="card" data-cat="diversity" style="--cat-color:var(--c-diversity)">
+  <div class="cat-tag">⬤ Diversity &amp; Equity</div>
+  <div class="card-top">
+    <div class="card-name">Black Foundation of Community Networks (BFCN)</div>
+    <div class="card-amount">$1,000 × 6</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Note</span><span class="value">4 undergrad + 2 grad annual awards. Features a Black student scholarship directory.</span></div>
+  </div>
+  <a class="card-link" href="https://bfcn.ca" target="_blank">🔗 bfcn.ca</a>
+</div>
+
+<div class="card" data-cat="diversity" style="--cat-color:var(--c-diversity)">
+  <div class="cat-tag">⬤ Diversity &amp; Equity</div>
+  <div class="card-top">
+    <div class="card-name">Black Education Fund</div>
+    <div class="card-amount">$1,000/yr (max 4 yrs)</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Eligibility</span><span class="value">Member of Canadian Black community; CDN citizen or PR; accepted to a CDN post-secondary.</span></div>
+    <div class="row"><span class="label">Essay</span><span class="value">750-word essay required.</span></div>
+  </div>
+  <a class="card-link" href="https://blackeducationfund.ca/scholarships" target="_blank">🔗 blackeducationfund.ca</a>
+</div>
+
+<div class="card" data-cat="diversity" style="--cat-color:var(--c-diversity)">
+  <div class="cat-tag">⬤ Diversity &amp; Equity</div>
+  <div class="card-top">
+    <div class="card-name">Korean Canadian Scholarship Foundation (KCSF)</div>
+    <div class="card-amount">Varies</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Status</span><span class="value deadline-val">Opens September</span></div>
+    <div class="row"><span class="label">Awards</span><span class="value">Sung &amp; Hae Kim Scholarship; Enviro Mushroom Farm Award; Hakyo Park Humanitarian Award; Park Family Foundation Leadership Award; Samuel and Sonya Na Scholarship. Grad students can apply for upper-year scholarships.</span></div>
+    <div class="row"><span class="label">Contact</span><span class="value">scholarships@kcsf.ca</span></div>
+  </div>
+  <a class="card-link" href="https://www.kcsf.ca/kcsf-scholarships" target="_blank">🔗 kcsf.ca</a>
+</div>
+
+<div class="card" data-cat="diversity" style="--cat-color:var(--c-diversity)">
+  <div class="cat-tag">⬤ Diversity &amp; Equity</div>
+  <div class="card-top">
+    <div class="card-name">William Peyton Hubbard Memorial Award</div>
+    <div class="card-amount">Varies</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">November 1</span></div>
+    <div class="row"><span class="label">Target</span><span class="value">Black undergraduate students in an energy industry-related discipline.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="diversity" style="--cat-color:var(--c-diversity)">
+  <div class="cat-tag">⬤ Diversity &amp; Equity</div>
+  <div class="card-top">
+    <div class="card-name">Women in Engineering Award</div>
+    <div class="card-amount">Varies</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">November 1</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="diversity" style="--cat-color:var(--c-diversity)">
+  <div class="cat-tag">⬤ Diversity &amp; Equity</div>
+  <div class="card-top">
+    <div class="card-name">Canadian Japanese Mennonite Scholarship</div>
+    <div class="card-amount">$3,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">April 1</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Enrolled in a graduate program for the following fall.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">Application detailing research that will protect minority or human rights in Canada.</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ DIGITAL & TECH ════════════════════ -->
+<div class="section-header" data-section="digital">
+  <h2>💻 Digital &amp; Technology</h2>
+  <div class="line"></div>
+  <span class="count-badge" id="sec-digital"></span>
+</div>
+
+<div class="card" data-cat="digital" style="--cat-color:var(--c-digital)">
+  <div class="cat-tag">⬤ Digital &amp; Tech</div>
+  <div class="card-top">
+    <div class="card-name">Digital Privacy Scholarship</div>
+    <div class="card-amount">$1,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Jun. 30, 2025</span></div>
+    <div class="row"><span class="label">Topic</span><span class="value">Why you should be cautious about what you post on the internet.</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">U.S. Citizen; no age limit; any education level. Application + personal statement.</span></div>
+  </div>
+  <a class="card-link" href="https://www.digitalresponsibility.org/scholarships" target="_blank">🔗 digitalresponsibility.org</a>
+</div>
+
+<div class="card" data-cat="digital" style="--cat-color:var(--c-digital)">
+  <div class="cat-tag">⬤ Digital &amp; Tech</div>
+  <div class="card-top">
+    <div class="card-name">Don't Text &amp; Drive Scholarship</div>
+    <div class="card-amount">$1,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Sep. 30, 2025</span></div>
+    <div class="row"><span class="label">Topic</span><span class="value">Risks of texting while driving.</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">U.S. Citizen; no age limit; any education level.</span></div>
+  </div>
+  <a class="card-link" href="https://www.digitalresponsibility.org/scholarships" target="_blank">🔗 digitalresponsibility.org</a>
+</div>
+
+<div class="card" data-cat="digital" style="--cat-color:var(--c-digital)">
+  <div class="cat-tag">⬤ Digital &amp; Tech</div>
+  <div class="card-top">
+    <div class="card-name">Technology Addiction Awareness Scholarship</div>
+    <div class="card-amount">$1,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Jan. 30, 2026</span></div>
+    <div class="row"><span class="label">Topic</span><span class="value">Negative effects of too much screen time.</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">U.S. Citizen; no age limit; any education level.</span></div>
+  </div>
+  <a class="card-link" href="https://www.digitalresponsibility.org/scholarships" target="_blank">🔗 digitalresponsibility.org</a>
+</div>
+
+<div class="card" data-cat="digital" style="--cat-color:var(--c-digital)">
+  <div class="cat-tag">⬤ Digital &amp; Tech</div>
+  <div class="card-top">
+    <div class="card-name">E-Waste Scholarship</div>
+    <div class="card-amount">$1,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Apr. 30, 2025</span></div>
+    <div class="row"><span class="label">Topic</span><span class="value">Impact of e-waste and what can be done to reduce it.</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">U.S. Citizen; no age limit; any education level.</span></div>
+  </div>
+  <a class="card-link" href="https://www.digitalresponsibility.org/scholarships" target="_blank">🔗 digitalresponsibility.org</a>
+</div>
+
+<div class="card" data-cat="digital" style="--cat-color:var(--c-digital)">
+  <div class="cat-tag">⬤ Digital &amp; Tech</div>
+  <div class="card-top">
+    <div class="card-name">AI Jenni Essay Scholarship</div>
+    <div class="card-amount">$1,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">July 12/24</span></div>
+    <div class="row"><span class="label">Contact</span><span class="value">justin@jenni.ai</span></div>
+  </div>
+  <a class="card-link" href="https://jenni.ai/scholarship" target="_blank">🔗 jenni.ai/scholarship</a>
+</div>
+
+<div class="card" data-cat="digital" style="--cat-color:var(--c-digital)">
+  <div class="cat-tag">⬤ Digital &amp; Tech</div>
+  <div class="card-top">
+    <div class="card-name">Samsung Solve for Tomorrow</div>
+    <div class="card-amount">Varies</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Oct. 15 – Jan. 31</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Age 21+ and a teacher.</span></div>
+    <div class="row"><span class="label">Focus</span><span class="value">Sustainability, Health, or Equity-seeking groups; propose a STEM solution that is sustainable and successful.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="digital" style="--cat-color:var(--c-digital)">
+  <div class="cat-tag">⬤ Digital &amp; Tech</div>
+  <div class="card-top">
+    <div class="card-name">ENERGYRATES.CA College Scholarship 2026</div>
+    <div class="card-amount">$500</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Eligibility</span><span class="value">Any student at an American or Canadian post-secondary institution.</span></div>
+    <div class="row"><span class="label">Essay</span><span class="value">500-word essay: "Energy in the world of tomorrow." English or French.</span></div>
+  </div>
+  <a class="card-link" href="https://energyrates.ca/energyrates-ca-scholarship/" target="_blank">🔗 energyrates.ca</a>
+</div>
+
+<!-- ════════════════════ WESTERN-SPECIFIC ════════════════════ -->
+<div class="section-header" data-section="western">
+  <h2>🎓 Western University – Specific</h2>
+  <div class="line"></div>
+  <span class="count-badge" id="sec-western"></span>
+</div>
+
+<div class="card" data-cat="western" style="--cat-color:var(--c-western)">
+  <div class="cat-tag">⬤ Western-Specific</div>
+  <div class="card-top">
+    <div class="card-name">John + Catherine Kelly Bursary</div>
+    <div class="card-amount">$10,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">February 14</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Students admitted to Canada as a refugee; students from Kosovo; Indigenous students (First Nations, Métis, Inuit).</span></div>
+  </div>
+  <a class="card-link" href="https://grad.uwo.ca/doc/financial_support/APPLICATION_kellyBursary.pdf" target="_blank">🔗 grad.uwo.ca</a>
+</div>
+
+<div class="card" data-cat="western" style="--cat-color:var(--c-western)">
+  <div class="cat-tag">⬤ Western-Specific</div>
+  <div class="card-top">
+    <div class="card-name">Global Opportunities Awards (Western)</div>
+    <div class="card-amount">Varies</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadlines</span><span class="value deadline-val">Nov. 15 · Feb. 15</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">FT undergrad and grad students. Award can only be received once. Conferences not eligible.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">Online application + 500-word statement.</span></div>
+  </div>
+  <a class="card-link" href="https://international.uwo.ca/learning/go-abroad/global_opps_awards.html" target="_blank">🔗 international.uwo.ca</a>
+</div>
+
+<!-- ════════════════════ MEDIA & JOURNALISM ════════════════════ -->
+<div class="section-header" data-section="media">
+  <h2>📰 Media &amp; Journalism</h2>
+  <div class="line"></div>
+  <span class="count-badge" id="sec-media"></span>
+</div>
+
+<div class="card" data-cat="media" style="--cat-color:var(--c-media)">
+  <div class="cat-tag">⬤ Media &amp; Journalism</div>
+  <div class="card-top">
+    <div class="card-name">CBC News Summer Scholarship for Emerging Journalists</div>
+    <div class="card-amount">Salary (paid program)</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Program</span><span class="value deadline-val">May 1 – Aug. 31 (in-person)</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Must be eligible to work in Canada; graduating post-secondary student; valid driver's license; must be able to work FT in-person and potentially join CBC after.</span></div>
+    <div class="row"><span class="label">Note</span><span class="value">Formal journalism education not required; must demonstrate journalism skills and experience.</span></div>
+  </div>
+  <a class="card-link" href="https://www.cbc.ca/news/cbc-news-summer-scholarship-1.7365473" target="_blank">🔗 cbc.ca</a>
+</div>
+
+<!-- ════════════════════ WRITING & ESSAYS ════════════════════ -->
+<div class="section-header" data-section="writing">
+  <h2>✍️ Writing &amp; Essay Awards</h2>
+  <div class="line"></div>
+  <span class="count-badge" id="sec-writing"></span>
+</div>
+
+<div class="card" data-cat="writing" style="--cat-color:var(--c-writing)">
+  <div class="cat-tag">⬤ Writing &amp; Essays</div>
+  <div class="card-top">
+    <div class="card-name">Irene Adler Prize</div>
+    <div class="card-amount">$1,000</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Entry Period</span><span class="value deadline-val">Jan. 30 – May 30</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Women writers pursuing journalism, creative writing, or literature at any post-secondary institution worldwide.</span></div>
+    <div class="row"><span class="label">Requires</span><span class="value">500-word essay on one of 5 specific subjects + application form.</span></div>
+  </div>
+</div>
+
+<div class="card" data-cat="writing" style="--cat-color:var(--c-writing)">
+  <div class="cat-tag">⬤ Writing &amp; Essays</div>
+  <div class="card-top">
+    <div class="card-name">RBC Future Launch Scholarship (Skills Focus)</div>
+    <div class="card-amount">$1,500 (up to 500 awards)</div>
+  </div>
+  <div class="card-meta">
+    <div class="row"><span class="label">Deadline</span><span class="value deadline-val">Open year-round</span></div>
+    <div class="row"><span class="label">Eligibility</span><span class="value">Ages 15–29 who want to learn new skills; CDN or PR; "have a plan for how to achieve your dreams."</span></div>
+  </div>
+</div>
+
+<div id="noResults" class="no-results" style="display:none;">
+  No bursaries match your search. Try different keywords.
+</div>
+
+</main>
+
+<script>
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const sections = Array.from(document.querySelectorAll('.section-header'));
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const searchInput = document.getElementById('searchInput');
+  const countText = document.getElementById('countText');
+  const noResults = document.getElementById('noResults');
+
+  let activeFilter = 'all';
+  let searchTerm = '';
+
+  function updateView() {
+    let visible = 0;
+
+    cards.forEach(card => {
+      const cat = card.dataset.cat;
+      const text = card.textContent.toLowerCase();
+      const matchesCat = activeFilter === 'all' || cat === activeFilter;
+      const matchesSearch = searchTerm === '' || text.includes(searchTerm);
+      if (matchesCat && matchesSearch) {
+        card.classList.remove('hidden');
+        visible++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    // Show/hide section headers
+    sections.forEach(sec => {
+      const secCat = sec.dataset.section;
+      const secCards = cards.filter(c => c.dataset.cat === secCat && !c.classList.contains('hidden'));
+      sec.style.display = secCards.length > 0 ? 'flex' : 'none';
+    });
+
+    // Update count badges per section
+    document.querySelectorAll('[id^="sec-"]').forEach(el => {
+      const cat = el.id.replace('sec-', '');
+      const n = cards.filter(c => c.dataset.cat === cat && !c.classList.contains('hidden')).length;
+      el.textContent = n + ' award' + (n !== 1 ? 's' : '');
+    });
+
+    countText.textContent = `${visible} award${visible !== 1 ? 's' : ''} shown`;
+    noResults.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.cat;
+      updateView();
+    });
+  });
+
+  searchInput.addEventListener('input', e => {
+    searchTerm = e.target.value.toLowerCase().trim();
+    updateView();
+  });
+
+  updateView();
+</script>
+</body>
+</html>
+
+##file:///Users/dhivyauma/Downloads/western_bursaries_1.html
